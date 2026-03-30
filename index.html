@@ -1,0 +1,977 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMPA App Suite — User Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-pale: #F5E9C4;
+  --ink: #0F1A12;
+  --forest: #1A3025;
+  --forest-mid: #162318;
+  --cream: #F9F4E8;
+  --parchment: #D9CBAA;
+  --teal: #2A7A6F;
+  --teal-light: #3AA89A;
+  --muted: #8A8478;
+  --red: #C04040;
+  --sidebar-w: 280px;
+  --border: rgba(201,168,76,0.15);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--ink); color:var(--cream); font-family:'Barlow',sans-serif; font-weight:300; display:flex; min-height:100vh; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width:var(--sidebar-w);
+  min-width:var(--sidebar-w);
+  background:#0A1510;
+  border-right:1px solid var(--border);
+  position:fixed;
+  top:0; left:0;
+  height:100vh;
+  overflow-y:auto;
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+}
+.sidebar::-webkit-scrollbar { width:4px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(201,168,76,.2); border-radius:2px; }
+
+.sidebar-header {
+  padding:28px 22px 20px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(160deg,#0A1510,#162318);
+  flex-shrink:0;
+}
+.sb-bismillah { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px; color:var(--gold); margin-bottom:10px; opacity:.9; }
+.sb-brand { font-family:'Barlow Condensed',sans-serif; font-size:15px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-light); line-height:1.3; margin-bottom:4px; }
+.sb-sub { font-family:'Barlow Condensed',sans-serif; font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); }
+
+.sb-nav { padding:16px 0; flex:1; }
+.sb-section-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  color:rgba(201,168,76,.5);
+  padding:14px 22px 6px;
+}
+.sb-link {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 22px;
+  color:rgba(249,244,232,.55);
+  text-decoration:none;
+  font-family:'Barlow',sans-serif;
+  font-size:13px;
+  font-weight:300;
+  border-left:2px solid transparent;
+  transition:all .2s;
+  cursor:pointer;
+}
+.sb-link:hover { color:var(--cream); background:rgba(201,168,76,.05); border-left-color:rgba(201,168,76,.3); }
+.sb-link.active { color:var(--gold-light); background:rgba(201,168,76,.08); border-left-color:var(--gold); }
+.sb-icon { font-size:14px; width:18px; text-align:center; flex-shrink:0; }
+.sb-badge { margin-left:auto; font-family:'Barlow Condensed',sans-serif; font-size:9px; font-weight:700; letter-spacing:.1em; padding:2px 7px; background:rgba(42,122,111,.25); color:var(--teal-light); border:1px solid rgba(42,122,111,.3); }
+
+.sidebar-footer { padding:16px 22px; border-top:1px solid var(--border); flex-shrink:0; font-family:'Barlow Condensed',sans-serif; font-size:10px; letter-spacing:.1em; color:var(--muted); line-height:1.6; }
+
+/* ── MAIN CONTENT ── */
+.main { margin-left:var(--sidebar-w); flex:1; min-height:100vh; }
+
+/* ── TOPBAR ── */
+.topbar {
+  background:rgba(10,21,14,.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:13px 36px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:40;
+}
+.topbar-left { font-family:'Barlow Condensed',sans-serif; font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); }
+.topbar-right { display:flex; gap:10px; }
+.tb-btn { padding:7px 16px; background:var(--forest); border:1px solid var(--border); color:var(--gold); font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; transition:background .2s; }
+.tb-btn:hover { background:#1E3828; }
+.tb-btn.primary { background:var(--gold); color:var(--ink); border-color:var(--gold); }
+.tb-btn.primary:hover { background:var(--gold-light); }
+
+/* ── SECTIONS ── */
+.content-section { display:none; padding:48px 40px 80px; max-width:920px; }
+.content-section.active { display:block; }
+
+/* ── COVER PAGE ── */
+.cover {
+  min-height:calc(100vh - 56px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:60px 40px;
+  position:relative;
+  overflow:hidden;
+  max-width:none;
+}
+.cover::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 40%, rgba(201,168,76,.07) 0%, transparent 65%),
+             radial-gradient(ellipse 40% 40% at 20% 80%, rgba(42,122,111,.09) 0%, transparent 55%);
+}
+.cover-inner { position:relative; z-index:1; max-width:780px; }
+.cover-bismillah { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:var(--gold); margin-bottom:24px; }
+.cover-eyebrow { font-family:'Barlow Condensed',sans-serif; font-size:12px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:var(--teal-light); margin-bottom:18px; }
+.cover h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(36px,5.5vw,66px); font-weight:300; line-height:1.08; margin-bottom:14px; }
+.cover h1 em { font-style:italic; color:var(--gold-light); }
+.cover-subtitle { font-family:'Barlow Condensed',sans-serif; font-size:18px; font-weight:300; letter-spacing:.1em; color:var(--parchment); margin-bottom:32px; }
+.cover-desc { font-size:15px; line-height:1.8; color:var(--muted); max-width:620px; margin-bottom:44px; }
+.cover-meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:2px; max-width:620px; }
+.meta-block { background:var(--forest-mid); border:1px solid var(--border); padding:16px 18px; }
+.meta-label { font-family:'Barlow Condensed',sans-serif; font-size:9px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:5px; }
+.meta-val { font-size:13px; color:var(--cream); line-height:1.4; }
+
+/* ── SECTION ELEMENTS ── */
+.section-label { font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; display:flex; align-items:center; gap:10px; }
+.section-label::after { content:''; width:36px; height:1px; background:rgba(201,168,76,.35); }
+
+.section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(24px,3.5vw,40px); font-weight:300; line-height:1.15; margin-bottom:14px; }
+.section-title em { font-style:italic; color:var(--gold-light); }
+.section-intro { font-size:14px; line-height:1.8; color:var(--muted); margin-bottom:32px; max-width:700px; }
+
+.divider { height:1px; background:linear-gradient(to right,transparent,rgba(201,168,76,.22),transparent); margin:32px 0; }
+
+/* ── FEATURE CARDS ── */
+.feature-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:2px; margin-bottom:28px; }
+.feature-card { background:var(--forest-mid); border:1px solid var(--border); padding:24px 22px; position:relative; overflow:hidden; }
+.feature-card::before { content:''; position:absolute; top:0; left:0; width:2px; height:0; background:var(--gold); transition:height .35s; }
+.feature-card:hover::before { height:100%; }
+.fc-icon { font-size:24px; margin-bottom:12px; }
+.fc-title { font-family:'Barlow Condensed',sans-serif; font-size:15px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--gold-light); margin-bottom:7px; }
+.fc-body { font-size:13px; line-height:1.72; color:var(--muted); }
+
+/* ── STEP-BY-STEP ── */
+.step-list { display:flex; flex-direction:column; gap:2px; margin-bottom:28px; }
+.step-item { background:var(--forest-mid); border:1px solid var(--border); border-left:3px solid var(--gold); padding:18px 22px 18px 20px; display:grid; grid-template-columns:36px 1fr; gap:16px; align-items:start; }
+.step-num { font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:300; color:rgba(201,168,76,.35); line-height:1; margin-top:2px; }
+.step-body h4 { font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700; letter-spacing:.06em; color:var(--cream); margin-bottom:5px; }
+.step-body p { font-size:13px; line-height:1.7; color:var(--muted); }
+.step-body code { background:rgba(201,168,76,.1); border:1px solid rgba(201,168,76,.2); padding:2px 7px; font-family:monospace; font-size:12px; color:var(--gold-light); }
+
+/* ── NOTE / TIP / WARNING BOXES ── */
+.note-box { padding:16px 20px; margin:20px 0; display:flex; gap:14px; align-items:flex-start; font-size:13px; line-height:1.7; }
+.note-box.tip { background:rgba(42,122,111,.1); border:1px solid rgba(42,122,111,.25); color:#9ADAD2; }
+.note-box.warn { background:rgba(201,168,76,.07); border:1px solid rgba(201,168,76,.22); color:var(--gold-pale); }
+.note-box.info { background:rgba(26,48,37,.8); border:1px solid var(--border); color:var(--parchment); }
+.note-box.important { background:rgba(192,64,64,.1); border:1px solid rgba(192,64,64,.25); color:#E8AAAA; }
+.note-icon { font-size:18px; flex-shrink:0; margin-top:1px; }
+
+/* ── TABLE ── */
+.doc-table { width:100%; border-collapse:collapse; font-size:13px; margin:20px 0 28px; }
+.doc-table thead tr { background:var(--forest); }
+.doc-table thead th { padding:10px 14px; text-align:left; font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); white-space:nowrap; }
+.doc-table tbody tr { border-bottom:1px solid rgba(201,168,76,.07); }
+.doc-table tbody tr:hover { background:rgba(26,48,37,.4); }
+.doc-table tbody td { padding:9px 14px; color:#B0A890; vertical-align:top; }
+.doc-table tbody td:first-child { color:var(--cream); font-weight:400; }
+
+/* ── BADGE ── */
+.badge { display:inline-block; padding:2px 8px; font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+.badge-gold { background:rgba(201,168,76,.15); color:var(--gold); border:1px solid rgba(201,168,76,.3); }
+.badge-teal { background:rgba(42,122,111,.2); color:var(--teal-light); border:1px solid rgba(42,122,111,.3); }
+.badge-red { background:rgba(192,64,64,.15); color:#E07070; border:1px solid rgba(192,64,64,.3); }
+.badge-green { background:rgba(46,125,79,.2); color:#6DCC96; border:1px solid rgba(46,125,79,.3); }
+
+/* ── CALLOUT ── */
+.callout { background:rgba(201,168,76,.05); border:1px solid rgba(201,168,76,.2); padding:28px 28px; margin:24px 0; }
+.callout-label { font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.callout p { font-size:14px; line-height:1.8; color:var(--parchment); }
+.callout p em { font-family:'Cormorant Garamond',serif; font-size:17px; color:var(--gold-light); }
+
+/* ── PLATFORM ROW ── */
+.platform-row { display:flex; align-items:center; gap:14px; background:var(--forest-mid); border:1px solid var(--border); padding:14px 18px; margin-bottom:2px; }
+.platform-row:hover { border-color:rgba(201,168,76,.3); }
+.pr-icon { font-size:22px; width:30px; text-align:center; flex-shrink:0; }
+.pr-name { font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700; letter-spacing:.06em; color:var(--cream); width:120px; flex-shrink:0; }
+.pr-desc { font-size:13px; color:var(--muted); flex:1; }
+.pr-fee { font-family:'Barlow Condensed',sans-serif; font-size:11px; color:var(--red); white-space:nowrap; }
+
+/* ── FAQ ── */
+.faq-item { border-bottom:1px solid rgba(201,168,76,.1); }
+.faq-q { padding:16px 4px; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.faq-q-text { font-size:14px; color:var(--cream); font-weight:400; }
+.faq-toggle { color:var(--gold); font-size:18px; flex-shrink:0; transition:transform .25s; }
+.faq-a { font-size:13px; line-height:1.75; color:var(--muted); padding:0 4px 16px; display:none; }
+.faq-item.open .faq-a { display:block; }
+.faq-item.open .faq-toggle { transform:rotate(45deg); }
+
+/* ── KEYBOARD ── */
+kbd { display:inline-block; padding:2px 8px; background:var(--forest); border:1px solid rgba(201,168,76,.3); border-radius:2px; font-family:monospace; font-size:12px; color:var(--gold-light); }
+
+/* ── TOC NUMBERS ── */
+.toc-grid { display:flex; flex-direction:column; gap:1px; margin-top:28px; }
+.toc-row { display:flex; align-items:center; gap:0; padding:10px 0; border-bottom:1px solid rgba(201,168,76,.07); cursor:pointer; }
+.toc-row:hover .toc-link-text { color:var(--gold-light); }
+.toc-num { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:300; color:rgba(201,168,76,.3); width:48px; flex-shrink:0; }
+.toc-app-badge { font-family:'Barlow Condensed',sans-serif; font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:2px 8px; margin-right:12px; white-space:nowrap; }
+.toc-link-text { font-size:14px; color:var(--parchment); transition:color .2s; flex:1; }
+.toc-arrow { color:rgba(201,168,76,.3); font-size:14px; }
+
+/* ── SCROLLBAR MAIN ── */
+.main::-webkit-scrollbar { width:5px; }
+.main::-webkit-scrollbar-thumb { background:rgba(201,168,76,.15); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .sidebar { transform:translateX(-100%); transition:transform .3s; }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .cover, .content-section { padding:32px 20px 60px; }
+  .topbar { padding:12px 20px; }
+}
+@media print {
+  .sidebar, .topbar { display:none; }
+  .main { margin-left:0; }
+  .content-section { display:block !important; page-break-before:always; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sb-bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+    <div class="sb-brand">BMPA App Suite<br>User Manual</div>
+    <div class="sb-sub">Creed-to-Commerce · v2.0 · 2026</div>
+  </div>
+  <nav class="sb-nav">
+
+    <div class="sb-section-title">Getting Started</div>
+    <a class="sb-link active" onclick="showSection('cover',this)"><span class="sb-icon">🏠</span>Cover & Overview</a>
+    <a class="sb-link" onclick="showSection('toc',this)"><span class="sb-icon">📋</span>Table of Contents</a>
+    <a class="sb-link" onclick="showSection('intro',this)"><span class="sb-icon">📖</span>Introduction</a>
+    <a class="sb-link" onclick="showSection('quickstart',this)"><span class="sb-icon">⚡</span>Quick Start Guide</a>
+
+    <div class="sb-section-title">App 1 · Halal AI Investing</div>
+    <a class="sb-link" onclick="showSection('hai-overview',this)"><span class="sb-icon">🌙</span>App Overview</a>
+    <a class="sb-link" onclick="showSection('hai-navigate',this)"><span class="sb-icon">🧭</span>Navigation</a>
+    <a class="sb-link" onclick="showSection('hai-sections',this)"><span class="sb-icon">📚</span>All Content Sections</a>
+    <a class="sb-link" onclick="showSection('hai-pathways',this)"><span class="sb-icon">🔀</span>Six Pathways Tab</a>
+    <a class="sb-link" onclick="showSection('hai-notes',this)"><span class="sb-icon">📝</span>Investor Notes Panel</a>
+    <a class="sb-link" onclick="showSection('hai-pdf',this)"><span class="sb-icon">📄</span>PDF Report Export</a>
+    <a class="sb-link" onclick="showSection('hai-clear',this)"><span class="sb-icon">🗑</span>Clear & Reset</a>
+
+    <div class="sb-section-title">App 2 · FundFlow Pro</div>
+    <a class="sb-link" onclick="showSection('ff-overview',this)"><span class="sb-icon">💚</span>App Overview</a>
+    <a class="sb-link" onclick="showSection('ff-dashboard',this)"><span class="sb-icon">📊</span>Dashboard Tab</a>
+    <a class="sb-link" onclick="showSection('ff-process',this)"><span class="sb-icon">🔄</span>Fund Access Process</a>
+    <a class="sb-link" onclick="showSection('ff-platforms',this)"><span class="sb-icon">💳</span>Payment Platforms</a>
+    <a class="sb-link" onclick="showSection('ff-ledger',this)"><span class="sb-icon">📒</span>Donor Ledger</a>
+    <a class="sb-link" onclick="showSection('ff-receipt',this)"><span class="sb-icon">🧾</span>Receipt Generator</a>
+    <a class="sb-link" onclick="showSection('ff-reports',this)"><span class="sb-icon">📄</span>Reports & PDFs</a>
+
+    <div class="sb-section-title">Reference</div>
+    <a class="sb-link" onclick="showSection('shariah',this)"><span class="sb-icon">⚖️</span>Shariah Principles</a>
+    <a class="sb-link" onclick="showSection('deploy',this)"><span class="sb-icon">🚀</span>Deployment Guide</a>
+    <a class="sb-link" onclick="showSection('faq',this)"><span class="sb-icon">❓</span>FAQ</a>
+    <a class="sb-link" onclick="showSection('glossary',this)"><span class="sb-icon">📖</span>Glossary</a>
+  </nav>
+  <div class="sidebar-footer">
+    Professor Zaid Adib Ansari<br>
+    Founder, BMPA · Principal Consultant, BMPS<br>
+    Kuala Lumpur, Malaysia · 2026
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main" id="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">BMPA App Suite · User Manual · v2.0</div>
+    <div class="topbar-right">
+      <button class="tb-btn" onclick="window.print()">🖨 Print</button>
+      <button class="tb-btn primary" onclick="showSection('quickstart', document.querySelector('.sb-link:nth-child(5)'))">⚡ Quick Start</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════ COVER ══ -->
+  <div class="content-section active" id="sec-cover">
+    <div class="cover">
+      <div class="cover-inner">
+        <div class="cover-bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+        <div class="cover-eyebrow">The Balanced Middle Path Academy, LLC · Creed-to-Commerce</div>
+        <h1>BMPA App Suite<br><em>User Manual</em></h1>
+        <div class="cover-subtitle">Halal AI Investing App · FundFlow Pro Donor Tracker</div>
+        <p class="cover-desc">This manual covers every feature of both BMPA applications — from Shariah-compliant AI investment guidance and investor notes, to donor fund traceability, receipt generation, and transparency reporting. Built on the Creed-to-Commerce methodology for Muslim entrepreneurs and investors.</p>
+        <div class="cover-meta">
+          <div class="meta-block">
+            <div class="meta-label">Version</div>
+            <div class="meta-val">v2.0 — March 2026</div>
+          </div>
+          <div class="meta-block">
+            <div class="meta-label">Apps Covered</div>
+            <div class="meta-val">Halal AI Investing<br>FundFlow Pro</div>
+          </div>
+          <div class="meta-block">
+            <div class="meta-label">Author</div>
+            <div class="meta-val">Prof. Zaid Adib Ansari<br>BMPA, Kuala Lumpur</div>
+          </div>
+          <div class="meta-block">
+            <div class="meta-label">Methodology</div>
+            <div class="meta-val">Creed-to-Commerce<br>Shariah-Compliant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════ TOC ══ -->
+  <div class="content-section" id="sec-toc">
+    <div class="section-label">Navigation</div>
+    <h2 class="section-title">Table of <em>Contents</em></h2>
+    <p class="section-intro">Click any row to jump directly to that section of the manual.</p>
+
+    <div class="toc-grid">
+      <div class="toc-row" onclick="showSection('intro')"><div class="toc-num">01</div><span class="toc-app-badge badge badge-teal">General</span><span class="toc-link-text">Introduction & Methodology</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('quickstart')"><div class="toc-num">02</div><span class="toc-app-badge badge badge-teal">General</span><span class="toc-link-text">Quick Start Guide</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('hai-overview')"><div class="toc-num">03</div><span class="toc-app-badge badge badge-gold">App 1</span><span class="toc-link-text">Halal AI Investing — App Overview</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('hai-navigate')"><div class="toc-num">04</div><span class="toc-app-badge badge badge-gold">App 1</span><span class="toc-link-text">Navigation & Interface</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('hai-sections')"><div class="toc-num">05</div><span class="toc-app-badge badge badge-gold">App 1</span><span class="toc-link-text">All Seven Content Sections</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('hai-pathways')"><div class="toc-num">06</div><span class="toc-app-badge badge badge-gold">App 1</span><span class="toc-link-text">The Six Ḥalāl Pathways Tab System</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('hai-notes')"><div class="toc-num">07</div><span class="toc-app-badge badge badge-gold">App 1</span><span class="toc-link-text">Investor Notes Panel & Purification Calculator</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('hai-pdf')"><div class="toc-num">08</div><span class="toc-app-badge badge badge-gold">App 1</span><span class="toc-link-text">PDF Report Export (9 Pages)</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('hai-clear')"><div class="toc-num">09</div><span class="toc-app-badge badge badge-gold">App 1</span><span class="toc-link-text">Clear & Reset Function</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('ff-overview')"><div class="toc-num">10</div><span class="toc-app-badge badge badge-teal">App 2</span><span class="toc-link-text">FundFlow Pro — App Overview</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('ff-dashboard')"><div class="toc-num">11</div><span class="toc-app-badge badge badge-teal">App 2</span><span class="toc-link-text">Dashboard — Live Fund Overview</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('ff-process')"><div class="toc-num">12</div><span class="toc-app-badge badge badge-teal">App 2</span><span class="toc-link-text">8-Step Fund Access Process</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('ff-platforms')"><div class="toc-num">13</div><span class="toc-app-badge badge badge-teal">App 2</span><span class="toc-link-text">Payment Platforms & Fee Calculator</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('ff-ledger')"><div class="toc-num">14</div><span class="toc-app-badge badge badge-teal">App 2</span><span class="toc-link-text">Donor Ledger — Recording & Managing Donations</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('ff-receipt')"><div class="toc-num">15</div><span class="toc-app-badge badge badge-teal">App 2</span><span class="toc-link-text">Receipt Generator — Issue & Download</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('ff-reports')"><div class="toc-num">16</div><span class="toc-app-badge badge badge-teal">App 2</span><span class="toc-link-text">Transparency Reports — Quarterly, Zakāt, Reconciliation</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('shariah')"><div class="toc-num">17</div><span class="toc-app-badge badge badge-green">Ref</span><span class="toc-link-text">Shariah Principles Reference</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('deploy')"><div class="toc-num">18</div><span class="toc-app-badge badge badge-green">Ref</span><span class="toc-link-text">Deployment Guide (Vercel / Hostinger)</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('faq')"><div class="toc-num">19</div><span class="toc-app-badge badge badge-green">Ref</span><span class="toc-link-text">Frequently Asked Questions</span><span class="toc-arrow">›</span></div>
+      <div class="toc-row" onclick="showSection('glossary')"><div class="toc-num">20</div><span class="toc-app-badge badge badge-green">Ref</span><span class="toc-link-text">Glossary of Terms</span><span class="toc-arrow">›</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════ INTRO ══ -->
+  <div class="content-section" id="sec-intro">
+    <div class="section-label">Introduction</div>
+    <h2 class="section-title">About the <em>BMPA App Suite</em></h2>
+    <p class="section-intro">The BMPA App Suite is a pair of Shariah-conscious web applications developed by Professor Zaid Adib Ansari under the Creed-to-Commerce methodology of The Balanced Middle Path Academy, LLC.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card"><div class="fc-icon">🌙</div><div class="fc-title">Halal AI Investing App</div><div class="fc-body">A comprehensive educational guide to Shariah-compliant AI investment pathways — covering Islamic foundations, prohibited instruments, six ḥalāl investment pathways, a 5-step screening framework, investor notes, purification calculator, and a full 9-page PDF report generator.</div></div>
+      <div class="feature-card"><div class="fc-icon">💚</div><div class="fc-title">FundFlow Pro</div><div class="fc-body">A complete donor fund traceability and access management system — enabling BMPA to receive, record, allocate, disburse, and report on all donations with full Islamic accountability. Covers PayPal, Stripe, Payhip, Gumroad, bank transfers, and WhatsApp-based giving.</div></div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">Creed-to-Commerce Methodology</div>
+      <p>Both apps are grounded in the principle that commercial activity and spiritual integrity are not in tension — that the Muslim entrepreneur who submits their wealth strategy to Allāh's guidance is more likely, not less, to build lasting, blessed wealth. <em>"And in whatever you spend, He will replace it." — Sūrah Sabaʾ 34:39</em></p>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-light);margin-bottom:14px;">Technical Requirements</h3>
+    <table class="doc-table">
+      <thead><tr><th>Item</th><th>Requirement</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Browser</td><td>Chrome, Firefox, Safari, Edge (modern)</td><td>JavaScript must be enabled</td></tr>
+        <tr><td>Internet</td><td>Required for Google Fonts only</td><td>Core functionality works offline</td></tr>
+        <tr><td>PDF Library</td><td>jsPDF loaded via CDN</td><td>Auto-loads from Cloudflare CDN</td></tr>
+        <tr><td>Storage</td><td>Browser sessionStorage</td><td>Data clears when tab is closed</td></tr>
+        <tr><td>Screen Size</td><td>Responsive — works on all devices</td><td>Desktop recommended for PDF work</td></tr>
+        <tr><td>Hosting</td><td>Any static host (Vercel, Hostinger)</td><td>No server-side code required</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════════════════════════ QUICK START ══ -->
+  <div class="content-section" id="sec-quickstart">
+    <div class="section-label">Quick Start</div>
+    <h2 class="section-title"><em>Get Running</em> in 5 Minutes</h2>
+    <p class="section-intro">Follow these steps to begin using both BMPA apps immediately after downloading.</p>
+
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;">App 1 · Halal AI Investing</h3>
+    <div class="step-list">
+      <div class="step-item"><div class="step-num">1</div><div class="step-body"><h4>Open the File</h4><p>Open <code>halal-ai-investing.html</code> in any modern browser. The app loads instantly — no installation needed.</p></div></div>
+      <div class="step-item"><div class="step-num">2</div><div class="step-body"><h4>Read the Foundations</h4><p>Scroll down to the Shariah Foundations section to review the six fiqh principles before exploring investment pathways.</p></div></div>
+      <div class="step-item"><div class="step-num">3</div><div class="step-body"><h4>Explore the Six Pathways</h4><p>Click the tab buttons (Halal ETFs, Direct Equity, VC/Angels, Sukūk, AI Real Estate, AI Business) to explore each pathway in detail.</p></div></div>
+      <div class="step-item"><div class="step-num">4</div><div class="step-body"><h4>Open Investor Notes</h4><p>Click the <strong>📝 Investor Notes</strong> floating button (bottom-right) to open your personal planning panel. Fill in your details and use the live Purification Calculator.</p></div></div>
+      <div class="step-item"><div class="step-num">5</div><div class="step-body"><h4>Export Your PDF Report</h4><p>Click <strong>📄 Export PDF Report</strong> — a full 9-page branded report downloads automatically, including your investor notes.</p></div></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;">App 2 · FundFlow Pro</h3>
+    <div class="step-list">
+      <div class="step-item"><div class="step-num">1</div><div class="step-body"><h4>Open the File</h4><p>Open <code>bmpa-fundflow-donor-tracker.html</code> in any modern browser. Three demo campaigns are pre-loaded on first open.</p></div></div>
+      <div class="step-item"><div class="step-num">2</div><div class="step-body"><h4>Review the Process</h4><p>Click the <strong>🔄 Fund Access Process</strong> tab to read the full 8-step amānah-based process before recording any donations.</p></div></div>
+      <div class="step-item"><div class="step-num">3</div><div class="step-body"><h4>Record Your First Donation</h4><p>Go to the <strong>📒 Donor Ledger</strong> tab. Fill in donor name, amount, platform, transaction ID, and click <em>Record Donation</em>. A unique DR reference is auto-generated.</p></div></div>
+      <div class="step-item"><div class="step-num">4</div><div class="step-body"><h4>Issue a Receipt</h4><p>Click the 🧾 button in the ledger row to prefill the receipt form, then click <em>Download PDF Receipt</em> in the <strong>Receipt Generator</strong> tab.</p></div></div>
+      <div class="step-item"><div class="step-num">5</div><div class="step-body"><h4>Generate a Transparency Report</h4><p>Go to the <strong>📄 Reports</strong> tab and click <em>Generate Quarterly PDF</em> for a shareable donor accountability report.</p></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════ HAI OVERVIEW ══ -->
+  <div class="content-section" id="sec-hai-overview">
+    <div class="section-label">App 1 · Halal AI Investing</div>
+    <h2 class="section-title">App <em>Overview</em></h2>
+    <p class="section-intro">The Halal AI Investing app is a single-file HTML educational tool providing a complete Shariah-compliant framework for Muslim investors and entrepreneurs seeking to participate in the artificial intelligence investment landscape.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card"><div class="fc-icon">📚</div><div class="fc-title">7 Content Sections</div><div class="fc-body">Foundations, Prohibited Instruments, Six Pathways, Screening Framework, Recommended Instruments, Purification Principles, and Creed-to-Commerce Action Plan.</div></div>
+      <div class="feature-card"><div class="fc-icon">📝</div><div class="fc-title">Investor Notes Panel</div><div class="fc-body">Personal planning tool with live purification calculator, stock screening fields, zakāt tracker, and session storage — all embedded in the app.</div></div>
+      <div class="feature-card"><div class="fc-icon">📄</div><div class="fc-title">9-Page PDF Report</div><div class="fc-body">Fully designed PDF with cover page, all seven content sections, and your personal investor notes — generated client-side using jsPDF.</div></div>
+      <div class="feature-card"><div class="fc-icon">🗑</div><div class="fc-title">Clear & Reset</div><div class="fc-body">One-click data wipe with confirmation modal — erases all investor notes and session data without affecting the educational content.</div></div>
+    </div>
+
+    <div class="note-box info"><div class="note-icon">ℹ️</div><div>The app is entirely self-contained — one HTML file with all CSS, JavaScript, and content. No database, no login, no server. Deploy to any static host and it works immediately.</div></div>
+  </div>
+
+  <!-- ══════════════════════════ HAI NAVIGATE ══ -->
+  <div class="content-section" id="sec-hai-navigate">
+    <div class="section-label">App 1 · Navigation</div>
+    <h2 class="section-title">Interface & <em>Navigation</em></h2>
+    <p class="section-intro">The app uses scroll-based navigation with a sticky top bar, smooth anchor links, and a floating action bar for the three main tools.</p>
+
+    <table class="doc-table">
+      <thead><tr><th>Element</th><th>Location</th><th>Function</th></tr></thead>
+      <tbody>
+        <tr><td>Sticky Navigation Bar</td><td>Top of page (appears after scrolling)</td><td>Links to each major section: Foundations, Pathways, Screening, Instruments, Purification</td></tr>
+        <tr><td>Hero CTA Buttons</td><td>Hero / landing section</td><td>"Explore Pathways" scrolls to pathways; "Screening Framework" scrolls to the 5-step screening section</td></tr>
+        <tr><td>Pathway Tabs</td><td>Six Pathways section</td><td>Click any tab (Halal ETFs, Direct Equity, etc.) to switch between pathway detail panels</td></tr>
+        <tr><td>Floating Action Bar</td><td>Fixed bottom-right corner</td><td>Three buttons: 📄 Export PDF Report, 📝 Investor Notes, 🗑 Clear & Reset</td></tr>
+        <tr><td>Scroll Animations</td><td>All content cards and sections</td><td>Cards fade and rise into view as you scroll — no interaction needed</td></tr>
+        <tr><td>Back to Top</td><td>CTA section at bottom</td><td>Smooth-scrolls back to the hero section</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note-box tip"><div class="note-icon">💡</div><div><strong>Tip:</strong> The floating action bar is always visible regardless of scroll position. You can open Investor Notes at any time without losing your reading position in the guide.</div></div>
+  </div>
+
+  <!-- ══════════════════════════ HAI SECTIONS ══ -->
+  <div class="content-section" id="sec-hai-sections">
+    <div class="section-label">App 1 · Content</div>
+    <h2 class="section-title">All Seven <em>Content Sections</em></h2>
+    <p class="section-intro">The app is structured as a linear guide through seven progressively deeper sections, from Shariah foundations to personal action planning.</p>
+
+    <div class="step-list">
+      <div class="step-item"><div class="step-num">1</div><div class="step-body"><h4>Shariah Foundations — Fiqh al-Māl</h4><p>Six foundational principles: prohibition of Ribā, avoidance of Gharar, ḥalāl business activity requirement, the Mushārakah principle, Maqāṣid al-Sharīʿah application, and the role of scholarly oversight. Each principle is presented as an interactive card with hover animation.</p></div></div>
+      <div class="step-item"><div class="step-num">2</div><div class="step-body"><h4>Impermissible AI Instruments</h4><p>Six explicitly prohibited categories with a supporting hadīth (Nuʿmān ibn Bashīr). Covers AI options/derivatives, conventional AI bonds, gambling platforms, adult content AI, ribā-dominant financial services AI, and meme stock speculation. Each item uses a clear ✕ marker.</p></div></div>
+      <div class="step-item"><div class="step-num">3</div><div class="step-body"><h4>Six Ḥalāl Pathways — Tabbed Section</h4><p>The most interactive section. Six tabs covering: Shariah-compliant AI ETFs, Direct AI Equity, Angel/VC investing, AI-Sector Sukūk, AI-driven Real Estate, and Building/Acquiring an AI Business. See the dedicated Pathways section of this manual for full details.</p></div></div>
+      <div class="step-item"><div class="step-num">4</div><div class="step-body"><h4>5-Step Shariah Screening Framework</h4><p>Sequential filter process: (1) Business Activity Screen, (2) Debt Ratio Screen — AAOIFI &lt;33%, (3) Revenue Purity Screen — &lt;5%, (4) Liquid Assets Screen — &lt;50%, (5) Purification Calculation. Each step shows the specific threshold metric.</p></div></div>
+      <div class="step-item"><div class="step-num">5</div><div class="step-body"><h4>Recommended Instruments & Platforms</h4><p>Six specific platforms with compliance details: Halal Stock Screener Apps (Zoya, Islamicly, Musaffa), Wahed Invest, Saturna/Amana Funds, Bursa Malaysia Islamic Market, Ethis Crowdfunding, and Islamic VC Syndicates. Each card shows tags for market, type, and access level.</p></div></div>
+      <div class="step-item"><div class="step-num">6</div><div class="step-body"><h4>Income Purification & Barakah Principles</h4><p>Five purification steps with a quick formula box (Gains × Impurity % = Donation Due). Includes a hadīth block from Ṣaḥīḥ Muslim. Covers the distinction between purification and zakāt, and the quarterly rebalancing obligation.</p></div></div>
+      <div class="step-item"><div class="step-num">7</div><div class="step-body"><h4>Creed-to-Commerce 4-Phase Action Framework</h4><p>BMPA's proprietary action plan: Phase 1 (Foundation Before Capital), Phase 2 (Build Your AI Portfolio Thesis), Phase 3 (Deploy, Monitor & Purify), Phase 4 (Scale & Give Back). Each phase is a card with 5–6 actionable bullets.</p></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════ HAI PATHWAYS ══ -->
+  <div class="content-section" id="sec-hai-pathways">
+    <div class="section-label">App 1 · Interactive Feature</div>
+    <h2 class="section-title">The Six Pathways <em>Tab System</em></h2>
+    <p class="section-intro">The most interactive element of the Halal AI Investing app. Six tabs each reveal a dedicated two-column panel covering a distinct Shariah-compliant AI investment pathway.</p>
+
+    <table class="doc-table">
+      <thead><tr><th>Tab</th><th>Pathway</th><th>Capital Range</th><th>Risk Level</th></tr></thead>
+      <tbody>
+        <tr><td>Halal ETFs</td><td>Shariah-screened AI ETF/Index Funds</td><td>$500–$50,000</td><td>Low–Medium</td></tr>
+        <tr><td>Direct Equity</td><td>Individual screened AI stock ownership</td><td>$5,000–$500,000</td><td>Medium</td></tr>
+        <tr><td>VC / Angels</td><td>Early-stage AI startup investing</td><td>$10,000–$1M+</td><td>High</td></tr>
+        <tr><td>Sukūk</td><td>AI-sector Islamic bonds (asset-backed)</td><td>$50,000+</td><td>Low–Medium</td></tr>
+        <tr><td>AI Real Estate</td><td>Data centers, Islamic REITs, crowdfunding</td><td>$1,000–$500,000</td><td>Medium</td></tr>
+        <tr><td>AI Business</td><td>Build or acquire an AI business directly</td><td>Any</td><td>Variable</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:13px;line-height:1.7;color:var(--muted);">Each tab panel contains: a compliance badge, pathway description, and a feature list of 4–5 items covering Shariah-specific guidance for that pathway. The active tab is highlighted in gold. Clicking any tab triggers a smooth fade-in animation of the panel content.</p>
+
+    <div class="note-box tip"><div class="note-icon">💡</div><div><strong>Usage tip:</strong> Use the pathway tabs in combination with the Investor Notes panel. Open a pathway tab, read its guidance, then toggle open Investor Notes to record your analysis of that pathway for your portfolio.</div></div>
+  </div>
+
+  <!-- ══════════════════════════ HAI NOTES ══ -->
+  <div class="content-section" id="sec-hai-notes">
+    <div class="section-label">App 1 · Investor Notes</div>
+    <h2 class="section-title">Investor Notes Panel <em>&amp; Purification Calculator</em></h2>
+    <p class="section-intro">A collapsible personal planning panel, toggled via the floating 📝 button. All data entered here is saved to browser sessionStorage and included in the PDF report.</p>
+
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px;">How to Open the Panel</h3>
+    <div class="step-list">
+      <div class="step-item"><div class="step-num">1</div><div class="step-body"><h4>Click the 📝 Investor Notes Button</h4><p>Located in the floating action bar at the bottom-right of the screen. The panel slides open below the main content sections, and the page smoothly scrolls to it.</p></div></div>
+      <div class="step-item"><div class="step-num">2</div><div class="step-body"><h4>Fill in the Four Input Cards</h4><p>Card 1: Investor identity, objective, and pathway selection. Card 2: Stock screening data (company, debt ratio, impure revenue %, verdict). Card 3: Purification calculator (auto-calculates on input). Card 4: Scholar consulted, platform, capital allocation, and review date.</p></div></div>
+      <div class="step-item"><div class="step-num">3</div><div class="step-body"><h4>Use the Purification Calculator</h4><p>In Card 3, enter your total dividends/gains received and the impurity ratio (%). The calculator instantly shows the dollar amount to donate to charity for purification. Formula: <code>Gains × Impurity % = Purification Amount</code></p></div></div>
+      <div class="step-item"><div class="step-num">4</div><div class="step-body"><h4>Save Notes to Session</h4><p>Click <strong>💾 Save Notes to Session</strong> — your data is stored in sessionStorage and will persist while the browser tab remains open. Click <strong>↺ Reload Saved Notes</strong> to restore at any time.</p></div></div>
+    </div>
+
+    <div class="divider"></div>
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 14px;">Fields Reference</h3>
+    <table class="doc-table">
+      <thead><tr><th>Field</th><th>Purpose</th><th>Required for PDF?</th></tr></thead>
+      <tbody>
+        <tr><td>Investor Name / Reference</td><td>Appears on PDF cover page as the report recipient name</td><td>Recommended</td></tr>
+        <tr><td>Investment Objective</td><td>Dropdown — 5 options from long-term to social enterprise</td><td>Optional</td></tr>
+        <tr><td>Primary Pathway Selected</td><td>Dropdown — all six pathways plus "Multiple"</td><td>Optional</td></tr>
+        <tr><td>Stock / Company Screened</td><td>Name of the specific AI company being analyzed</td><td>Optional</td></tr>
+        <tr><td>Debt-to-Asset Ratio (%)</td><td>Key AAOIFI screening metric — should be &lt;33%</td><td>Optional</td></tr>
+        <tr><td>Impure Revenue (%)</td><td>Used in purification calculation — should be &lt;5%</td><td>Optional</td></tr>
+        <tr><td>Screening Verdict</td><td>Dropdown — Compliant / Compliant with Purification / Non-Compliant / Doubtful</td><td>Optional</td></tr>
+        <tr><td>Purification Calculator</td><td>Gains + Impurity % → auto-calculates donation amount</td><td>Calculated</td></tr>
+        <tr><td>Zakāt Due ($)</td><td>Manual entry of annual zakāt owed on portfolio</td><td>Optional</td></tr>
+        <tr><td>Scholar / Board Consulted</td><td>Record which Shariah authority you consulted</td><td>Optional</td></tr>
+        <tr><td>Platform / Broker</td><td>Which investment platform you are using</td><td>Optional</td></tr>
+        <tr><td>Target Capital Allocation</td><td>Dollar amount planned for this strategy</td><td>Optional</td></tr>
+        <tr><td>Review Date</td><td>Set your quarterly compliance review reminder</td><td>Optional</td></tr>
+        <tr><td>Additional Notes / Niyyah</td><td>Free-form text area — appears in full on PDF Page 8</td><td>Optional</td></tr>
+      </tbody>
+    </table>
+    <div class="note-box warn"><div class="note-icon">⚠️</div><div><strong>Important:</strong> Session storage is cleared when you close the browser tab. Always click <strong>💾 Save Notes to Session</strong> and export your PDF before closing, if you want to preserve your data.</div></div>
+  </div>
+
+  <!-- ══════════════════════════ HAI PDF ══ -->
+  <div class="content-section" id="sec-hai-pdf">
+    <div class="section-label">App 1 · PDF Export</div>
+    <h2 class="section-title">PDF Report <em>Export</em></h2>
+    <p class="section-intro">Click <strong>📄 Export PDF Report</strong> from the floating action bar to generate and download a full 9-page professionally formatted PDF report. Generated entirely client-side using jsPDF — no data is sent to any server.</p>
+
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px;">Report Structure (9 Pages)</h3>
+    <table class="doc-table">
+      <thead><tr><th>Page</th><th>Contents</th></tr></thead>
+      <tbody>
+        <tr><td>Cover Page</td><td>Bismillāh, BMPA branding, report title, gold design, investor name (from Notes), report date, disclaimer</td></tr>
+        <tr><td>Page 2</td><td>Shariah Foundations — all six fiqh principles with descriptions</td></tr>
+        <tr><td>Page 3</td><td>Impermissible AI Instruments — hadīth block + six prohibited categories</td></tr>
+        <tr><td>Page 4</td><td>Six Ḥalāl Pathways — all six pathways with compliance badges, descriptions, and bullet points</td></tr>
+        <tr><td>Page 5</td><td>5-Step Shariah Screening Framework — all steps with threshold metrics</td></tr>
+        <tr><td>Page 6</td><td>Recommended Instruments & Platforms — all six platforms</td></tr>
+        <tr><td>Page 7</td><td>Purification & Zakāt Principles — five steps + formula box + hadīth</td></tr>
+        <tr><td>Page 8</td><td>Creed-to-Commerce 4-Phase Action Framework</td></tr>
+        <tr><td>Page 9</td><td>Personal Investor Notes — all fields from the Notes panel, including calculated purification amount</td></tr>
+        <tr><td>Back Cover</td><td>Closing reflection, "Invest with Conviction. Build with Barakah.", BMPA contact, آمين</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note-box tip"><div class="note-icon">💡</div><div><strong>Best practice:</strong> Fill in your Investor Notes panel completely before exporting the PDF. Your name, pathway selection, screening data, and purification calculations all appear on Page 9 of the report.</div></div>
+    <div class="note-box info"><div class="note-icon">ℹ️</div><div>The PDF filename is automatically timestamped: <code>BMPA-Halal-AI-Investing-Report-YYYY-MM-DD.pdf</code>. It downloads directly to your browser's default downloads folder.</div></div>
+  </div>
+
+  <!-- ══════════════════════════ HAI CLEAR ══ -->
+  <div class="content-section" id="sec-hai-clear">
+    <div class="section-label">App 1 · Reset Function</div>
+    <h2 class="section-title">Clear <em>&amp; Reset</em></h2>
+    <p class="section-intro">The 🗑 Clear &amp; Reset button permanently erases all investor notes and session data. It does not affect the educational content of the guide.</p>
+
+    <div class="step-list">
+      <div class="step-item"><div class="step-num">1</div><div class="step-body"><h4>Click 🗑 Clear & Reset</h4><p>A confirmation modal appears — preventing accidental data loss. The modal shows a clear warning that the action cannot be undone.</p></div></div>
+      <div class="step-item"><div class="step-num">2</div><div class="step-body"><h4>Confirm or Cancel</h4><p>Click <strong>"Yes, Clear Everything"</strong> to proceed, or <strong>"Cancel"</strong> to dismiss without any changes.</p></div></div>
+      <div class="step-item"><div class="step-num">3</div><div class="step-body"><h4>Result</h4><p>All 14 investor note fields are cleared. SessionStorage is deleted. The Investor Notes panel closes. A toast notification confirms: "✓ All data cleared — fresh start".</p></div></div>
+    </div>
+
+    <div class="note-box important"><div class="note-icon">⚠️</div><div><strong>Warning:</strong> Export your PDF report before clearing if you want to retain a record of your notes. Clearing cannot be undone within the same session.</div></div>
+    <div class="note-box info"><div class="note-icon">ℹ️</div><div>The educational content (all seven sections, the pathways tabs, screening framework, etc.) is never affected by Clear & Reset. Only your personal investor notes and session data are erased.</div></div>
+  </div>
+
+  <!-- ══════════════════════════ FF OVERVIEW ══ -->
+  <div class="content-section" id="sec-ff-overview">
+    <div class="section-label">App 2 · FundFlow Pro</div>
+    <h2 class="section-title">FundFlow Pro — <em>App Overview</em></h2>
+    <p class="section-intro">FundFlow Pro is BMPA's donor fund traceability and access management system. It provides a complete Islamic accountability framework for receiving, recording, allocating, disbursing, and reporting on every donation received.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card"><div class="fc-icon">📊</div><div class="fc-title">Live Dashboard</div><div class="fc-body">Real-time stats, campaign progress bars, and fund allocation breakdown — auto-calculated from all ledger entries.</div></div>
+      <div class="feature-card"><div class="fc-icon">🔄</div><div class="fc-title">8-Step Process</div><div class="fc-body">A documented amānah-based fund access workflow from donor payment to quarterly transparency report.</div></div>
+      <div class="feature-card"><div class="fc-icon">💳</div><div class="fc-title">6 Payment Platforms</div><div class="fc-body">PayPal, Stripe, Payhip, Gumroad, Bank Transfer, and WhatsApp/Direct — with a live fee transparency calculator.</div></div>
+      <div class="feature-card"><div class="fc-icon">📒</div><div class="fc-title">Donor Ledger</div><div class="fc-body">Full donation recording with auto-generated DR references, auto-fee calculation, status tracking, CSV export, and PDF reports.</div></div>
+      <div class="feature-card"><div class="fc-icon">🧾</div><div class="fc-title">Receipt Generator</div><div class="fc-body">Live-preview, branded A5 PDF receipts with Bismillāh, BMPA branding, and full donation breakdown — issued per donor.</div></div>
+      <div class="feature-card"><div class="fc-icon">📄</div><div class="fc-title">3 Report Types</div><div class="fc-body">Quarterly Donor Report, Annual Zakāt Distribution Report, and Monthly Reconciliation — all as formatted PDFs.</div></div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">Amānah Framework</div>
+      <p>FundFlow Pro is built on three Shariah accountability principles: <em>Amānah</em> (trustworthiness — every gift is a trust from Allāh), <em>Shafafiyyah</em> (transparency — donors have the right to know how their gift was used), and <em>Muḥāsabah</em> (self-accountability — regular reconciliation ensures the nafs never rationalises financial shortcuts).</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════ FF DASHBOARD ══ -->
+  <div class="content-section" id="sec-ff-dashboard">
+    <div class="section-label">App 2 · Tab 1</div>
+    <h2 class="section-title">Dashboard — <em>Live Fund Overview</em></h2>
+    <p class="section-intro">The first tab of FundFlow Pro. Shows an at-a-glance view of your entire donation ecosystem — updated automatically whenever you add or modify a donation record.</p>
+
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px;">Stat Tiles</h3>
+    <table class="doc-table">
+      <thead><tr><th>Tile</th><th>What It Shows</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Total Received</td><td>Sum of all gross donation amounts across all records</td><td>Ledger — gross field</td></tr>
+        <tr><td>Allocated</td><td>Net amount of donations with status "Allocated" or "Disbursed"</td><td>Ledger — net field, filtered by status</td></tr>
+        <tr><td>Disbursed</td><td>Net amount of donations with status "Disbursed" only</td><td>Ledger — net field, status = Disbursed</td></tr>
+        <tr><td>Unique Donors</td><td>Count of distinct named donors (excludes "Anonymous")</td><td>Ledger — unique names</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px;">Campaign Goal Tracker</h3>
+    <p style="font-size:13px;line-height:1.75;color:var(--muted);margin-bottom:16px;">Each active campaign displays as a card with a progress bar showing: amount raised (net), goal target, and percentage funded. The bar fills automatically as donations assigned to that campaign are recorded in the ledger.</p>
+
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px;">Adding a New Campaign</h3>
+    <div class="step-list">
+      <div class="step-item"><div class="step-num">1</div><div class="step-body"><h4>Scroll to "Add New Campaign"</h4><p>At the bottom of the Dashboard tab. Fill in: Campaign Name, Goal Amount, Category (dropdown), End Date, and a Niyyah statement describing the purpose.</p></div></div>
+      <div class="step-item"><div class="step-num">2</div><div class="step-body"><h4>Click "+ Add Campaign"</h4><p>The campaign is immediately added to the progress tracker above and to the campaign dropdown in the Donor Ledger form.</p></div></div>
+    </div>
+    <div class="note-box info"><div class="note-icon">ℹ️</div><div>Three sample campaigns are pre-loaded on first open: "Halal AI Investing App", "Islamic Education Content", and "General Sadaqah — BMPA Operations". You can add as many campaigns as needed.</div></div>
+  </div>
+
+  <!-- ══════════════════════════ FF PROCESS ══ -->
+  <div class="content-section" id="sec-ff-process">
+    <div class="section-label">App 2 · Tab 2</div>
+    <h2 class="section-title">8-Step <em>Fund Access Process</em></h2>
+    <p class="section-intro">The Fund Access Process tab documents the complete amānah-based workflow governing how BMPA handles every donation from receipt to reporting. This is the core accountability framework of FundFlow Pro.</p>
+
+    <table class="doc-table">
+      <thead><tr><th>Step</th><th>Action</th><th>Type</th><th>Timeframe</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Donor gives via a verified platform (PayPal, Stripe, Payhip, Gumroad, bank, or WhatsApp)</td><td><span class="badge badge-teal">Automated</span></td><td>Immediate</td></tr>
+        <tr><td>2</td><td>Transaction captured and logged in the Donor Ledger with unique DR reference</td><td><span class="badge badge-gold">Manual</span></td><td>Within 24 hours</td></tr>
+        <tr><td>3</td><td>Donor's niyyah verified; donation matched to specified or most appropriate campaign</td><td><span class="badge badge-red">Review</span></td><td>Within 24 hours</td></tr>
+        <tr><td>4</td><td>Platform fees calculated, deducted, and documented; net amount flows to campaign</td><td><span class="badge badge-teal">Auto-Calculated</span></td><td>At entry time</td></tr>
+        <tr><td>5</td><td>Digital PDF receipt issued to donor via email or WhatsApp</td><td><span class="badge badge-gold">Manual</span></td><td>Within 48 hours</td></tr>
+        <tr><td>6</td><td>Disbursement logged with purpose, amount, campaign, and documentation</td><td><span class="badge badge-red">Review</span></td><td>Before each withdrawal</td></tr>
+        <tr><td>7</td><td>Monthly reconciliation: platform dashboards vs. FundFlow ledger compared</td><td><span class="badge badge-teal">Scheduled</span></td><td>1st of each month</td></tr>
+        <tr><td>8</td><td>Quarterly transparency report published and shared with all active donors</td><td><span class="badge badge-gold">Quarterly</span></td><td>Every 3 months</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note-box tip"><div class="note-icon">💡</div><div>The Amānah Framework box at the bottom of the Process tab summarises the three Shariah principles (Amānah, Shafafiyyah, Muḥāsabah) that underpin the entire process. Print or screenshot this for your internal governance documentation.</div></div>
+  </div>
+
+  <!-- ══════════════════════════ FF PLATFORMS ══ -->
+  <div class="content-section" id="sec-ff-platforms">
+    <div class="section-label">App 2 · Tab 3</div>
+    <h2 class="section-title">Payment Platforms <em>&amp; Fee Calculator</em></h2>
+    <p class="section-intro">The Platforms tab documents all six BMPA donation channels and includes a live fee transparency calculator so donors can see exactly how much reaches the campaign.</p>
+
+    <div class="platform-row"><div class="pr-icon">🅿️</div><div class="pr-name">PayPal</div><div class="pr-desc">Primary channel. Generates Transaction ID, payer email, date, amount. Access via paypal.me/ZaidAnsari or WordPress Donate button.</div><div class="pr-fee">~2.9% + $0.30</div></div>
+    <div class="platform-row"><div class="pr-icon">⚡</div><div class="pr-name">Stripe</div><div class="pr-desc">Card payments. Stripe dashboard provides Payment Intent ID, customer record, downloadable CSV reports.</div><div class="pr-fee">~2.9% + $0.30</div></div>
+    <div class="platform-row"><div class="pr-icon">🛒</div><div class="pr-name">Payhip</div><div class="pr-desc">Preferred platform. "Name your price" donation products. Order ID, buyer email, product, amount tracked.</div><div class="pr-fee">5% per transaction</div></div>
+    <div class="platform-row"><div class="pr-icon">🔶</div><div class="pr-name">Gumroad</div><div class="pr-desc">Secondary digital product channel. Sale ID, buyer email, product, timestamp. Good for US-based donors.</div><div class="pr-fee">10% per transaction</div></div>
+    <div class="platform-row"><div class="pr-icon">🏦</div><div class="pr-name">Bank Transfer</div><div class="pr-desc">For gifts $100+. Donor provides name, reference code, amount, date via WhatsApp or email. Zero fees.</div><div class="pr-fee">Usually 0%</div></div>
+    <div class="platform-row"><div class="pr-icon">📱</div><div class="pr-name">WhatsApp/Direct</div><div class="pr-desc">Community sadaqah collections. Donor sends payment screenshot; admin generates manual DR reference.</div><div class="pr-fee">Platform-dependent</div></div>
+
+    <div class="divider"></div>
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 12px;">Platform Fee Transparency Tool</h3>
+    <p style="font-size:13px;line-height:1.75;color:var(--muted);">At the bottom of the Platforms tab, enter any dollar amount in the "Donation Amount" field. The tool instantly shows: the fee deducted by each platform, the net amount reaching BMPA, and the percentage that arrives. This can be used when communicating with donors about which platform maximises their impact.</p>
+    <div class="note-box tip"><div class="note-icon">💡</div><div>For donations under $50, Bank Transfer or Payhip typically deliver the highest net percentage to BMPA. Share the calculator results with major donors so they can choose the most efficient channel.</div></div>
+  </div>
+
+  <!-- ══════════════════════════ FF LEDGER ══ -->
+  <div class="content-section" id="sec-ff-ledger">
+    <div class="section-label">App 2 · Tab 4</div>
+    <h2 class="section-title">Donor Ledger — <em>Recording &amp; Managing</em></h2>
+    <p class="section-intro">The Donor Ledger is the operational heart of FundFlow Pro. Every donation must be entered here within 24 hours of receipt. The ledger auto-generates a unique Donation Reference (DR-YYYY-XXXX) for each entry.</p>
+
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px;">Recording a Donation — Step by Step</h3>
+    <div class="step-list">
+      <div class="step-item"><div class="step-num">1</div><div class="step-body"><h4>Enter Donor Details</h4><p>Fill in Donor Name (or "Anonymous") and optional email address for receipt delivery.</p></div></div>
+      <div class="step-item"><div class="step-num">2</div><div class="step-body"><h4>Enter Amount and Select Platform</h4><p>Enter the Gross Amount ($). Select the Payment Platform from the dropdown. The platform fee is <strong>automatically calculated</strong> when you select the platform — no manual arithmetic needed.</p></div></div>
+      <div class="step-item"><div class="step-num">3</div><div class="step-body"><h4>Enter Transaction ID</h4><p>Copy the transaction ID from your platform dashboard (PayPal Transaction ID, Stripe Payment Intent ID, Payhip Order ID, etc.). This is the critical traceability link.</p></div></div>
+      <div class="step-item"><div class="step-num">4</div><div class="step-body"><h4>Select Campaign and Donation Type</h4><p>Choose the campaign this donation should be applied to. Select the Islamic donation type: Sadaqah, Zakāt, Sadaqah Jāriyah, Infāq fī Sabīlillāh, or Hadiyyah.</p></div></div>
+      <div class="step-item"><div class="step-num">5</div><div class="step-body"><h4>Add Notes and Click Record</h4><p>Add any donor message or special instructions in the Notes field. Click <strong>"+ Record Donation"</strong>. The entry appears in the ledger table below with its unique DR reference.</p></div></div>
+    </div>
+
+    <div class="divider"></div>
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 12px;">Ledger Table Features</h3>
+    <table class="doc-table">
+      <thead><tr><th>Feature</th><th>How to Use</th></tr></thead>
+      <tbody>
+        <tr><td>Search</td><td>Type in the search box to filter by donor name, campaign name, or DR reference number</td></tr>
+        <tr><td>Status Filter</td><td>Use the dropdown to show only Received / Allocated / Disbursed / Pending / Zakāt records</td></tr>
+        <tr><td>Status Update</td><td>Use the dropdown in each row's "Actions" column to change a record's status (e.g., Received → Allocated → Disbursed)</td></tr>
+        <tr><td>Issue Receipt</td><td>Click the 🧾 button in any row to auto-prefill the Receipt Generator tab and switch to it</td></tr>
+        <tr><td>Delete Record</td><td>Click the ✕ button — a confirmation modal prevents accidental deletion</td></tr>
+        <tr><td>CSV Export</td><td>Click "⬇ Export CSV" to download all ledger records as a spreadsheet (Excel/Sheets compatible)</td></tr>
+        <tr><td>PDF Report</td><td>Click "📄 PDF Report" to generate a Fund Access Report from current ledger data</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note-box info"><div class="note-icon">ℹ️</div><div>Zakāt donations are automatically given the status "Zakāt" (displayed in purple) rather than "Received" when the Zakāt donation type is selected. This keeps zakāt funds visually segregated from general sadaqah at all times.</div></div>
+  </div>
+
+  <!-- ══════════════════════════ FF RECEIPT ══ -->
+  <div class="content-section" id="sec-ff-receipt">
+    <div class="section-label">App 2 · Tab 5</div>
+    <h2 class="section-title">Receipt Generator — <em>Issue &amp; Download</em></h2>
+    <p class="section-intro">Generate a branded BMPA donation receipt for any recorded gift. The receipt previews in real-time as you type, then downloads as a formatted A5 PDF file.</p>
+
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px;">Two Ways to Fill the Receipt Form</h3>
+    <div class="feature-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="feature-card">
+        <div class="fc-icon">🧾</div>
+        <div class="fc-title">From Ledger Row</div>
+        <div class="fc-body">In the Donor Ledger tab, click the 🧾 button on any row. All fields are automatically prefilled from that donation record and you are switched to the Receipt tab. Simply verify and click Download.</div>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon">↑</div>
+        <div class="fc-title">Pull Latest Entry</div>
+        <div class="fc-body">In the Receipt tab, click "↑ Pull Latest Entry" to prefill from the most recently recorded donation. Useful when issuing receipts immediately after entering a donation.</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px;">Receipt PDF Contents (A5 Format)</h3>
+    <table class="doc-table">
+      <thead><tr><th>Element</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Bismillāh</td><td>Arabic Bismillah in italic at the top — spiritual framing for every receipt</td></tr>
+        <tr><td>Title & Branding</td><td>"DONATION RECEIPT" with BMPA full name — The Balanced Middle Path Academy, LLC</td></tr>
+        <tr><td>Donation Reference</td><td>The DR-YYYY-XXXX unique identifier for this gift</td></tr>
+        <tr><td>Donor Details</td><td>Name and date of donation</td></tr>
+        <tr><td>Campaign / Purpose</td><td>Which campaign or fund the donation supports</td></tr>
+        <tr><td>Donation Type</td><td>Sadaqah / Zakāt / Sadaqah Jāriyah / Infāq / Hadiyyah</td></tr>
+        <tr><td>Transaction ID</td><td>The platform-generated reference for cross-verification</td></tr>
+        <tr><td>Gross Amount</td><td>The full amount the donor gave</td></tr>
+        <tr><td>Platform Fee</td><td>Transparently shown as a deduction</td></tr>
+        <tr><td>Net to Campaign</td><td>Large gold figure — what actually reaches the campaign</td></tr>
+        <tr><td>Amānah Statement</td><td>Written assurance that funds are administered with Islamic trustworthiness</td></tr>
+        <tr><td>BMPA Footer</td><td>Website, location, methodology, copyright</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note-box tip"><div class="note-icon">💡</div><div>Send the PDF receipt to donors via WhatsApp or email. The receipt serves as their personal sadaqah record for their own muḥāsabah (self-accounting) and any annual giving records they maintain.</div></div>
+  </div>
+
+  <!-- ══════════════════════════ FF REPORTS ══ -->
+  <div class="content-section" id="sec-ff-reports">
+    <div class="section-label">App 2 · Tab 6</div>
+    <h2 class="section-title">Transparency Reports — <em>PDF Generation</em></h2>
+    <p class="section-intro">The Reports tab generates three types of formal accountability documents — fulfilling the Shariah obligation of transparency to all who entrust their sadaqah to BMPA.</p>
+
+    <div class="step-list">
+      <div class="step-item"><div class="step-num">1</div><div class="step-body">
+        <h4>Quarterly Donor Report</h4>
+        <p>Select the quarter (Q1–Q4 2026) and click <strong>"Generate Quarterly PDF"</strong>. Produces a multi-page PDF with: cover page with live stats, all donations for the period, disbursement summary by campaign, and the BMPA Amānah Statement. <strong>Share with all active donors via email and WhatsApp.</strong></p>
+      </div></div>
+      <div class="step-item"><div class="step-num">2</div><div class="step-body">
+        <h4>Zakāt Distribution Report</h4>
+        <p>Enter the Hijri year (e.g., 1447 AH) and click <strong>"Generate Zakāt Report"</strong>. Produces an annual accounting of all zakāt funds received, with a full listing of the eight eligible categories (aṣnāf), and a distribution accountability statement. Required annually before or during Ramaḍān.</p>
+      </div></div>
+      <div class="step-item"><div class="step-num">3</div><div class="step-body">
+        <h4>Monthly Reconciliation Report</h4>
+        <p>Select the month and click <strong>"Generate Reconciliation"</strong>. Produces a reconciliation report with: step-by-step instructions for comparing platform dashboards against the ledger, platform-by-platform totals from the FundFlow records, and a certification statement. Run on the 1st of each month.</p>
+      </div></div>
+    </div>
+
+    <div class="divider"></div>
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 12px;">All Reports Share This Structure</h3>
+    <table class="doc-table">
+      <thead><tr><th>Report Element</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Cover Page</td><td>Bismillāh, report title, period, BMPA branding, live summary stats (total, net, fees, disbursed, donations count, unique donors)</td></tr>
+        <tr><td>Content Pages</td><td>Relevant tables, summaries, and narrative sections specific to report type</td></tr>
+        <tr><td>Page Headers</td><td>BMPA watermark text and page number on every page</td></tr>
+        <tr><td>Accountability Statement</td><td>BMPA Transparency Pledge text appears in every report</td></tr>
+        <tr><td>File Naming</td><td>Auto-timestamped: <code>BMPA-[Report-Type]-YYYY-MM-DD.pdf</code></td></tr>
+      </tbody>
+    </table>
+
+    <div class="note-box tip"><div class="note-icon">💡</div><div>For the quarterly donor report, publish it to <code>thebalancedmiddlepathacademy.com/transparency</code> as a downloadable PDF and share the link in your BMPA WhatsApp groups and Kit email list.</div></div>
+  </div>
+
+  <!-- ══════════════════════════ SHARIAH ══ -->
+  <div class="content-section" id="sec-shariah">
+    <div class="section-label">Reference</div>
+    <h2 class="section-title">Shariah Principles <em>Reference</em></h2>
+    <p class="section-intro">Key Islamic concepts referenced throughout both apps. This section provides brief definitions for quick reference.</p>
+
+    <table class="doc-table">
+      <thead><tr><th>Term</th><th>Translation</th><th>Application in the Apps</th></tr></thead>
+      <tbody>
+        <tr><td>Ribā</td><td>Usury / Interest</td><td>Any investment generating fixed returns without sharing risk; all prohibited AI instruments in App 1</td></tr>
+        <tr><td>Gharar</td><td>Excessive uncertainty</td><td>AI derivatives, options, undefined contracts — prohibited in App 1 pathway analysis</td></tr>
+        <tr><td>Mushārakah</td><td>Partnership / Equity sharing</td><td>The Islamic basis for stock ownership and VC investing in App 1 Pathway 2 and 3</td></tr>
+        <tr><td>Muḍārabah</td><td>Profit-sharing contract</td><td>Angel/VC investing structure in App 1 Pathway 3 — investor provides capital, entrepreneur provides skill</td></tr>
+        <tr><td>Sukūk</td><td>Islamic bond (asset-backed)</td><td>App 1 Pathway 4 — ownership certificates in tangible AI assets, not debt</td></tr>
+        <tr><td>Maqāṣid al-Sharīʿah</td><td>Higher objectives of Islamic law</td><td>App 1 Foundation 5 — protect dīn, nafs, ʿaql, nasl, māl</td></tr>
+        <tr><td>Tazkiyah / Purification</td><td>Purifying impure income</td><td>App 1 — calculating and donating the impure percentage of investment returns</td></tr>
+        <tr><td>Zakāt</td><td>Obligatory alms (2.5% annually)</td><td>Both apps — tracked separately from sadaqah; App 2 has dedicated Zakāt report</td></tr>
+        <tr><td>Sadaqah</td><td>Voluntary charity</td><td>App 2 — primary donation type; tracked in ledger with Islamic classification</td></tr>
+        <tr><td>Sadaqah Jāriyah</td><td>Ongoing/continuous charity</td><td>App 2 — donations that fund long-term assets (apps, content) still generating benefit</td></tr>
+        <tr><td>Amānah</td><td>Trust / Trustworthiness</td><td>App 2 — core principle of FundFlow Pro; every donation is a trust from Allāh</td></tr>
+        <tr><td>Shafafiyyah</td><td>Transparency</td><td>App 2 — basis for quarterly transparency reports and fee disclosure</td></tr>
+        <tr><td>Muḥāsabah</td><td>Self-accountability</td><td>Both apps — investor notes and monthly reconciliation as tools of self-accountability</td></tr>
+        <tr><td>Niyyah</td><td>Intention</td><td>App 2 — donor's stated purpose; restricted donations must honour the donor's niyyah</td></tr>
+        <tr><td>Waqf</td><td>Endowment</td><td>App 2 — mentioned in the Creed-to-Commerce Phase 4 for generational wealth transfer</td></tr>
+        <tr><td>Aṣnāf</td><td>Eight Zakāt-eligible categories</td><td>App 2 — Zakāt Distribution Report lists all eight: fuqarāʾ, masākīn, ʿāmilīn, muʾallafah, riqāb, ghārimūn, fī sabīlillāh, ibn sabīl</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════════════════════════ DEPLOY ══ -->
+  <div class="content-section" id="sec-deploy">
+    <div class="section-label">Reference</div>
+    <h2 class="section-title">Deployment <em>Guide</em></h2>
+    <p class="section-intro">Both apps are single-file HTML applications that can be deployed to any static hosting provider. No database, no back-end, no configuration files needed.</p>
+
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px;">Option A — Vercel (Recommended for BMPA)</h3>
+    <div class="step-list">
+      <div class="step-item"><div class="step-num">1</div><div class="step-body"><h4>Create a GitHub Repository</h4><p>Create a new repo on GitHub. Upload your HTML files: <code>halal-ai-investing.html</code>, <code>bmpa-fundflow-donor-tracker.html</code>, and <code>bmpa-user-manual.html</code>. Add an <code>index.html</code> linking to all three if you want a landing page.</p></div></div>
+      <div class="step-item"><div class="step-num">2</div><div class="step-body"><h4>Connect to Vercel</h4><p>Log into your Vercel Pro account. Click "Add New Project". Import the GitHub repository. Vercel auto-detects it as a static site — no framework configuration needed. Click Deploy.</p></div></div>
+      <div class="step-item"><div class="step-num">3</div><div class="step-body"><h4>Set a Custom Domain</h4><p>In Vercel project settings → Domains, add your custom domain (e.g., <code>tools.thebalancedmiddlepathacademy.com</code>). Vercel handles SSL automatically.</p></div></div>
+    </div>
+
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px;">Option B — Hostinger Shared Hosting</h3>
+    <div class="step-list">
+      <div class="step-item"><div class="step-num">1</div><div class="step-body"><h4>Access hPanel File Manager</h4><p>Log into Hostinger hPanel. Navigate to Files → File Manager. Open the <code>public_html</code> directory of your domain.</p></div></div>
+      <div class="step-item"><div class="step-num">2</div><div class="step-body"><h4>Upload the HTML Files</h4><p>Click Upload and select your three HTML files. They will be accessible immediately at <code>yourdomain.com/halal-ai-investing.html</code>, etc.</p></div></div>
+      <div class="step-item"><div class="step-num">3</div><div class="step-body"><h4>Link from WordPress</h4><p>In your WordPress site, create a new Page or post with a button linking to the tool URL. Use Kadence Blocks to style the call-to-action button matching your site design.</p></div></div>
+    </div>
+
+    <div class="note-box warn"><div class="note-icon">⚠️</div><div><strong>Data persistence note:</strong> Both apps use browser sessionStorage only. Data is cleared when the tab is closed. For persistent donor records in FundFlow Pro, export the CSV regularly and store it in Google Drive or a secure cloud folder.</div></div>
+  </div>
+
+  <!-- ══════════════════════════ FAQ ══ -->
+  <div class="content-section" id="sec-faq">
+    <div class="section-label">Reference</div>
+    <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+    <p class="section-intro">Click any question to expand the answer.</p>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q"><span class="faq-q-text">Does the Halal AI Investing app connect to any external financial data?</span><span class="faq-toggle">+</span></div>
+      <div class="faq-a">No. The app is entirely static — it contains educational content only. It does not connect to stock exchanges, portfolio trackers, or any financial APIs. All data (investor notes, purification calculations) is entered manually by the user and stored in browser sessionStorage only.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q"><span class="faq-q-text">Is the content of the Halal AI Investing app a personal Shariah ruling?</span><span class="faq-toggle">+</span></div>
+      <div class="faq-a">No. The app provides educational content based on widely published Shariah standards (AAOIFI, SC Malaysia) and classical Islamic financial principles. It is not a fatwa or a personal Shariah ruling. Users should consult a qualified Islamic scholar for rulings specific to their situation and a licensed financial advisor for investment decisions.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q"><span class="faq-q-text">Where is donor data stored in FundFlow Pro?</span><span class="faq-toggle">+</span></div>
+      <div class="faq-a">All donation records are stored in browser sessionStorage only. This means the data exists only in the current browser tab and is cleared when the tab is closed or the browser is shut down. No data is sent to any server, cloud database, or third party. For permanent records, use the CSV Export function and store the file securely in Google Drive or another cloud service.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q"><span class="faq-q-text">Can I use FundFlow Pro to actually process payments?</span><span class="faq-toggle">+</span></div>
+      <div class="faq-a">No. FundFlow Pro is a record-keeping and reporting tool, not a payment processor. Actual donations are received through external platforms (PayPal, Stripe, Payhip, Gumroad). FundFlow Pro is used to log those donations after they arrive, issue receipts, and generate transparency reports. Think of it as your donation accounting ledger, not your checkout page.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q"><span class="faq-q-text">Can I customise the campaigns in FundFlow Pro?</span><span class="faq-toggle">+</span></div>
+      <div class="faq-a">Yes. Use the "Add New Campaign" form at the bottom of the Dashboard tab to add any number of campaigns with custom names, goals, categories, and niyyah statements. The three default campaigns can be supplemented but not deleted through the UI (they persist in sessionStorage). To start completely fresh, close and reopen the tab.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q"><span class="faq-q-text">Can both apps be deployed on the same Vercel project?</span><span class="faq-toggle">+</span></div>
+      <div class="faq-a">Yes. Place all HTML files in the same GitHub repository. Vercel will serve them at their respective URLs: <code>yourdomain.com/halal-ai-investing.html</code> and <code>yourdomain.com/bmpa-fundflow-donor-tracker.html</code>. You can add an index.html as a landing page linking to both tools.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q"><span class="faq-q-text">Why do the PDFs look different from the on-screen content?</span><span class="faq-toggle">+</span></div>
+      <div class="faq-a">The PDFs are generated programmatically using jsPDF, which draws vector graphics and text directly onto PDF pages — it does not screenshot the HTML. This gives complete control over the PDF layout and ensures professional print quality, but means the PDF has its own distinct BMPA-branded design rather than mirroring the web UI.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q"><span class="faq-q-text">How do I handle a Zakāt donation differently from Sadaqah?</span><span class="faq-toggle">+</span></div>
+      <div class="faq-a">In the Donor Ledger, select "Zakāt — Obligatory Alms" as the Donation Type. The record will automatically receive the "Zakāt" status (displayed in purple) instead of "Received." This visually segregates zakāt funds from general sadaqah in the ledger. When generating the annual Zakāt Distribution Report, only records with this type are included. Never mix zakāt funds with operational expenses — ensure all Zakāt-status records are only disbursed to the eight eligible categories (aṣnāf).</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q"><span class="faq-q-text">What happens if I clear & reset the Halal AI Investing app?</span><span class="faq-toggle">+</span></div>
+      <div class="faq-a">Only your personal investor notes and purification calculations are erased. The entire educational content — all seven sections, six pathways, screening framework, recommended instruments, and the Creed-to-Commerce action plan — is embedded in the HTML file and is never affected by the clear function. You can re-enter fresh data any time.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════ GLOSSARY ══ -->
+  <div class="content-section" id="sec-glossary">
+    <div class="section-label">Reference</div>
+    <h2 class="section-title">Glossary of <em>Terms</em></h2>
+    <p class="section-intro">Technical and Islamic terms used throughout the BMPA App Suite.</p>
+
+    <table class="doc-table">
+      <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td>AAOIFI</td><td>Accounting and Auditing Organization for Islamic Financial Institutions — the international body setting Shariah standards for Islamic finance</td></tr>
+        <tr><td>DR Reference</td><td>Donation Reference — the unique identifier (DR-YYYY-XXXX) auto-generated by FundFlow Pro for every recorded donation</td></tr>
+        <tr><td>ETF</td><td>Exchange-Traded Fund — a basket of securities traded on a stock exchange; Shariah-compliant ETFs exclude ribā-tainted and ḥarām-sector companies</td></tr>
+        <tr><td>Gross Amount</td><td>The full dollar amount the donor gave before platform fees are deducted</td></tr>
+        <tr><td>Net Amount</td><td>The amount that reaches BMPA after platform fees: Gross − Fee = Net</td></tr>
+        <tr><td>Impurity Ratio</td><td>The percentage of a company's revenue derived from ḥarām activities; used to calculate the purification donation obligation</td></tr>
+        <tr><td>jsPDF</td><td>A JavaScript library for generating PDF files client-side in the browser — used by both apps for PDF export</td></tr>
+        <tr><td>Ledger</td><td>The complete record of all donations entered into FundFlow Pro</td></tr>
+        <tr><td>Micro-SaaS</td><td>A small software-as-a-service product with a focused feature set, often run by one person or a tiny team</td></tr>
+        <tr><td>Niṣāb</td><td>The minimum wealth threshold above which zakāt becomes obligatory — approximately 85g of gold or 595g of silver</td></tr>
+        <tr><td>PIK</td><td>Payment-in-Kind — a form of interest paid in additional securities rather than cash; impermissible in Shariah-compliant term sheets</td></tr>
+        <tr><td>Purification</td><td>The act of calculating the impure portion of investment returns and donating it to charity to spiritually cleanse the remaining wealth</td></tr>
+        <tr><td>REIT</td><td>Real Estate Investment Trust — a company owning income-producing real estate; Shariah-compliant REITs avoid ribā-based financing</td></tr>
+        <tr><td>SAFE Note</td><td>Simple Agreement for Future Equity — a startup investment instrument; equity-only SAFE structures without interest are Shariah-compatible</td></tr>
+        <tr><td>SessionStorage</td><td>Browser-based temporary data storage that persists only while the tab remains open; used by both apps to save user data</td></tr>
+        <tr><td>Shariah Board</td><td>A panel of qualified Islamic scholars that reviews and certifies financial products and institutions for compliance</td></tr>
+        <tr><td>VC</td><td>Venture Capital — early-stage equity investment in startups; structured as muḍārabah when Shariah-compliant</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider"></div>
+    <div class="callout">
+      <div class="callout-label">Final Note — Creed to Commerce</div>
+      <p>Both apps are tools of the Creed-to-Commerce methodology — the conviction that Muslim entrepreneurs and investors can pursue excellence in commerce while honouring their dīn. The ledger, the receipt, the report, the screening framework — all are expressions of ʿibādah when approached with niyyah. <em>"And for those who fear Allāh, He always prepares a way out, and He provides from sources he never could imagine." — Sūrah al-Ṭalāq 65:2–3</em></p>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- MOBILE MENU BUTTON -->
+<button id="menuBtn" style="display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--gold);border:none;padding:9px 12px;color:var(--ink);font-size:18px;cursor:pointer;" onclick="toggleMobileMenu()">☰</button>
+
+<script>
+function showSection(id, linkEl) {
+  document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
+  const sec = document.getElementById('sec-' + id);
+  if (sec) {
+    sec.classList.add('active');
+    document.getElementById('main').scrollTo({ top:0, behavior:'smooth' });
+  }
+  if (linkEl) {
+    linkEl.classList.add('active');
+  } else {
+    // find and activate the right sidebar link by scanning onclick
+    document.querySelectorAll('.sb-link').forEach(l => {
+      if (l.getAttribute('onclick') && l.getAttribute('onclick').includes("'" + id + "'")) {
+        l.classList.add('active');
+      }
+    });
+  }
+  // close mobile sidebar
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+// Also bind toc rows
+document.querySelectorAll('.toc-row').forEach(r => {
+  r.style.cursor = 'pointer';
+});
+
+function toggleFaq(el) {
+  el.classList.toggle('open');
+}
+
+function toggleMobileMenu() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// Responsive: show menu button on small screens
+function checkMobile() {
+  const btn = document.getElementById('menuBtn');
+  if (window.innerWidth <= 768) {
+    btn.style.display = 'block';
+  } else {
+    btn.style.display = 'none';
+    document.getElementById('sidebar').classList.remove('open');
+  }
+}
+window.addEventListener('resize', checkMobile);
+checkMobile();
+</script>
+</body>
+</html>
